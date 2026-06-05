@@ -1,0 +1,15 @@
+name = "cf-cc-proxy"
+main = "src/index.ts"
+compatibility_date = "2024-07-25"
+
+[[routes]]
+pattern = "cc.lihongjie.cn/*"
+zone_name = "lihongjie.cn"
+
+[[routes]]
+pattern = "cc.backend.lihongjie.cn/*"
+zone_name = "lihongjie.cn"
+
+[[routes]]
+pattern = "cc.cn.lihongjie.cn/*"
+zone_name = "lihongjie.cn"
