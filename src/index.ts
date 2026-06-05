@@ -72,7 +72,7 @@ get_checksum_from_manifest() {
     json=$(echo "$json" | tr -d '\\n\\r\\t' | sed 's/ \\+/ /g')
     
     # Extract checksum for platform using bash regex
-    if [[ $json =~ "\\"$platform\\"[^}]*\\"checksum\\"[[:space:]]*:[[:space:]]*\\"([a-f0-9]{64})\\"" ]]; then
+    if [[ $json =~ \\"$platform\\"[^}]*\\"checksum\\"[[:space:]]*:[[:space:]]*\\"([a-f0-9]{64})\\" ]]; then
         echo "\${BASH_REMATCH[1]}"
         return 0
     fi
