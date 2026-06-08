@@ -29,7 +29,20 @@ function handleScript(request: Request, type: 'sh' | 'ps1'): Response {
 
   // Replace the upstream download URL with our proxy URL
   const template = type === 'sh' ? INSTALL_SH : INSTALL_PS1;
-  const content = template.replaceAll(UPSTREAM_DOWNLOAD_BASE, proxyBase);
+  const content = template
+    .replaceAll(UPSTREAM_DOWNLOAD_BASE, proxyBase)
+    // The claude binary has hardcoded downloads.claude.ai internally.
+    // When it runs "claude install", it checks for updates against the
+    // upstream, which fails in regions where downloads.claude.ai is
+    // blocked or has certificate issues.  --force skips that check.
+    .replace(
+      type === 'sh'
+        ? '"$binary_path" install ${TARGET:+"$TARGET"}'
+        : '& $binaryPath install $Target',
+      type === 'sh'
+        ? '"$binary_path" install --force ${TARGET:+"$TARGET"}'
+        : '& $binaryPath install $Target --force',
+    );
 
   const contentType =
     type === 'sh' ? 'text/x-sh; charset=utf-8' : 'text/plain; charset=utf-8';
